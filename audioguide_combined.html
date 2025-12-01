@@ -297,6 +297,27 @@
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        .view-counter {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.05);
+            color: #666;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .view-counter svg {
+            width: 16px;
+            height: 16px;
+            opacity: 0.7;
+        }
     </style>
 </head>
 <body>
@@ -330,6 +351,13 @@
     <div id="modal-mendelsohn_main" class="modal" onclick="closeIfBackground(event, 'mendelsohn_main')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_main')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Erich Mendelsohn</h3>
             <p class="answer">German-Jewish architect, one of the most significant of the 20th century. Born 1887 in East Prussia. Famous for the Einstein Tower and department stores across Europe. Signature style: rounded corners and dynamic horizontal lines. Fled Nazi Germany in 1933. Lived in Palestine 1935-1941, built 11 buildings including Weizmann House. Later moved to USA, designed synagogues and hospitals. Died in San Francisco, 1953.</p>
@@ -363,6 +391,13 @@
     <div id="modal-weizmann_main" class="modal" onclick="closeIfBackground(event, 'weizmann_main')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_main')">×</button>
+            <div class="view-counter" id="counter-weizmann_main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Weizmann House</h3>
             <p class="answer">A villa on a hill in Rehovot, built in 1936-1937 by architect Erich Mendelsohn for Chaim Weizmann — scientist, Zionist leader, and Israel's future first president. The house looks modest outside but hides a luxurious inner courtyard with a pool. Mendelsohn designed it to combine modern architecture with Mediterranean traditions: blank external walls protect from heat, while rooms face the internal patio. After Israel's founding in 1949, it became the first presidential residence — locals called it "the White House." Since 1978 — a museum.</p>
@@ -396,6 +431,13 @@
     <div id="modal-mendelsohn_card_1" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_1')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_1')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Early Life and Education</h3>
             <p class="answer">Erich Mendelsohn was born March 21, 1887, in Allenstein, East Prussia (now Olsztyn, Poland) into a prosperous Jewish family. He studied architecture 1907-1911 at the Technical University in Berlin-Charlottenburg and in T. Fischer's workshop in Munich. In Munich, he joined the "Blue Rider" expressionist group, which shaped his early style. While still a student, he received his first commission: a building at the Jewish cemetery in his hometown. It still stands today.</p>
@@ -426,6 +468,13 @@
     <div id="modal-mendelsohn_card_1_1" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_1_1')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_1_1')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_1_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>The Blue Rider Influence</h3>
             <p class="answer">The "Blue Rider" was an expressionist art group in Munich. Mendelsohn participated in their work during his studies. The group had a significant influence on the young architect — his first projects were executed in expressionist style.</p>
@@ -450,6 +499,13 @@
     <div id="modal-mendelsohn_card_1_2" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_1_2')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_1_2')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_1_2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>First Commission</h3>
             <p class="answer">While still a student, Mendelsohn received his first commission — to design a building at the Jewish cemetery in his hometown Allenstein. The building has survived to this day, with a memorial plaque installed on it.</p>
@@ -471,6 +527,13 @@
     <div id="modal-mendelsohn_card_1_3" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_1_3')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_1_3')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_1_3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>War Years and Career Start</h3>
             <p class="answer">Shortly after completing his studies, World War I began. Mendelsohn served as an ambulance driver and was wounded. After demobilization, he established his own office in Berlin. His cycle of works "Architecture of Steel and Reinforced Concrete" attracted public attention, and commissions began to arrive. Thus began the career of one of the most significant architects of the 20th century.</p>
@@ -495,6 +558,13 @@
     <div id="modal-mendelsohn_card_2" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_2')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_2')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Signature Works and Style</h3>
             <p class="answer">The Einstein Tower in Potsdam (1919-1921) made Mendelsohn famous — it's recognized as the most significant expressionist building ever. His department stores for Salman Schocken in Stuttgart, Chemnitz, and Nuremberg became iconic. Mendelsohn's signature: rounded corners (glass staircases, windows, even blank walls) and horizontal window bands that create dynamic movement. Unlike Mies van der Rohe's static geometry, Mendelsohn's horizontals "breathe dynamism." He was first after Gaudí to use reinforced concrete so boldly.</p>
@@ -528,6 +598,13 @@
     <div id="modal-mendelsohn_card_2_1" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_2_1')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_2_1')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_2_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>The Einstein Tower</h3>
             <p class="answer">A laboratory in Potsdam, near Berlin, built 1919-1921. It made Mendelsohn famous and is recognized as the most significant construction in expressionist style. Mendelsohn was first after Gaudí to use plastic properties of reinforced concrete so boldly. Irony: due to concrete shortage in post-war Germany, he actually used brick with concrete facing.</p>
@@ -555,6 +632,13 @@
     <div id="modal-mendelsohn_card_2_2" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_2_2')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_2_2')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_2_2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Salman Schocken — Patron and Client</h3>
             <p class="answer">A major book publisher and owner of a chain of stores. Mendelsohn's most productive collaboration — he built department stores for Schocken in Nuremberg, Stuttgart, and Chemnitz. When Schocken was forced to move from Germany to Palestine, he invited Mendelsohn to follow in 1935. In Palestine, Mendelsohn built for him: the Schocken villa in Jerusalem (1934-1936, now Rubin Academy of Music) and the Schocken Library (1935-1936).</p>
@@ -582,6 +666,13 @@
     <div id="modal-mendelsohn_card_2_3" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_2_3')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_2_3')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_2_3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>The New Wave Architects</h3>
             <p class="answer">Gropius, Mies van der Rohe, and Le Corbusier — pillars of new architecture. Mendelsohn's name remains in their shadow because he created no movement or school. Gropius had the Bauhaus, Mies had "less is more" embodied in skyscraper rectangles, Le Corbusier had grandiose plans for transforming living environments. Mendelsohn's style was a synthesis — reconciling strict functionality with organic architecture. Beautiful, but harder to categorize and teach.</p>
@@ -609,6 +700,13 @@
     <div id="modal-mendelsohn_card_2_4" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_2_4')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_2_4')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_2_4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Expressionist Architecture</h3>
             <p class="answer">An architectural style focused on bold, dynamic, sculptural forms. Mendelsohn's early projects were executed in this style, influenced by the Blue Rider group. The Einstein Tower is recognized as the most significant expressionist building. The hat factory in Luckenwalde (1919-1920) was also expressionist. The style used plastic properties of reinforced concrete to create organic, flowing shapes.</p>
@@ -636,6 +734,13 @@
     <div id="modal-mendelsohn_card_3" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_3')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_3')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Escape and the Palestine Years</h3>
             <p class="answer">After the Nazis came to power in 1933, the Jewish Mendelsohn fled Germany, shortening his name from Erich to Eric. He worked in England with Serge Chermayeff, then accepted an invitation from client Salman Schocken to move to Palestine in 1935. In Jerusalem, he lived in a restored windmill in Rehavia. Over six years he completed 11 projects: Weizmann House, Schocken Library, Hadassah Hospital, Anglo-Palestine Bank, and others.</p>
@@ -669,6 +774,13 @@
     <div id="modal-mendelsohn_card_3_1" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_3_1')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_3_1')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_3_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>The England Period</h3>
             <p class="answer">In 1933 Mendelsohn moved to England and founded the joint firm "Mendelsohn and Chermayeff" with Serge Chermayeff (real name Sergei Ivanovich Isakovich, born 1900 in Grozny, Russia). Together they built the De La Warr Pavilion in Bexhill-on-Sea (1935) — first building in Britain to use welded steel frame. Glass walls blur interior and exterior, rounded stairwell harmonizes with the sea.</p>
@@ -690,6 +802,13 @@
     <div id="modal-mendelsohn_card_3_2" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_3_2')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_3_2')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_3_2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>The Windmill in Rehavia</h3>
             <p class="answer">Mendelsohn first stayed at the King David Hotel, where his office also opened. Then he moved to a windmill in the Rehavia neighborhood — it reminded him of his Einstein Tower. The mill was built mid-19th century by the Greek Orthodox Church, stopped working when wind was replaced by steam. Mendelsohn restored it and added a one-story wing. First floor: office. Second floor: living quarters. Third floor: personal studio. The Mendelsohns hosted high society gatherings there.</p>
@@ -717,6 +836,13 @@
     <div id="modal-mendelsohn_card_3_2_1" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_3_2_1')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_3_2_1')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_3_2_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Social Life at the Windmill</h3>
             <p class="answer">The Mendelsohns hosted social gatherings of high society representatives. Among participants were British High Commissioner Arthur Wauchope and prominent figures of the Zionist movement.</p>
@@ -738,6 +864,13 @@
     <div id="modal-mendelsohn_card_3_3" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_3_3')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_3_3')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_3_3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Eleven Palestine Projects</h3>
             <p class="answer">During 1935-1941, Mendelsohn completed eleven projects: Schocken villa (now Rubin Academy of Music), Schocken Library, Max Payne School in Tel Aviv, Bat Galim Hospital (now Rambam) in Haifa, Hadassah Hospital on Mount Scopus, Weizmann villa in Rehovot, Anglo-Palestine Bank (now Bank Leumi), Daniel Wolf Laboratory, Faculty of Agriculture, university club and sports hall, and a school in Kibbutz Yagur.</p>
@@ -768,6 +901,13 @@
     <div id="modal-mendelsohn_card_3_4" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_3_4')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_3_4')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_3_4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Schocken Library</h3>
             <p class="answer">Personal library of Salman Schocken in Jerusalem, built 1935-1936. One of Mendelsohn's 11 Palestine projects. Schocken was a book collector and publisher — the library housed his collection of rare Jewish books.</p>
@@ -792,6 +932,13 @@
     <div id="modal-mendelsohn_card_3_5" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_3_5')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_3_5')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_3_5">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Weizmann House</h3>
             <p class="answer">A villa in Rehovot built by Mendelsohn in 1937 for Chaim Weizmann. Listed among his 11 Palestine projects. The house became Israel's first presidential residence after Weizmann became president in 1949.</p>
@@ -813,6 +960,13 @@
     <div id="modal-mendelsohn_card_3_6" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_3_6')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_3_6')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_3_6">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Hadassah Hospital</h3>
             <p class="answer">Hospital on Mount Scopus in Jerusalem, built 1936-1939. One of Mendelsohn's largest projects in Palestine.</p>
@@ -834,6 +988,13 @@
     <div id="modal-mendelsohn_card_4" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_4')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_4')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Philosophy, America, and Legacy</h3>
             <p class="answer">Mendelsohn bridged strict functionalism and organic architecture, but created no school or movement. That's why his name remains in shadow of Gropius, Mies, and Le Corbusier. Disappointed at not becoming chief architect of British Palestine, he left for the USA in 1941. There he built synagogues and the Maimonides Hospital in San Francisco. He died September 15, 1953. Many of his buildings were destroyed or rebuilt.</p>
@@ -867,6 +1028,13 @@
     <div id="modal-mendelsohn_card_4_1" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_4_1')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_4_1')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_4_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Mendelsohn's Manifesto</h3>
             <p class="answer">Mendelsohn's manifesto: "The primary element is function. But function without a sensual component is construction. The postulate is functional dynamics." He tried to reconcile strict functionality of the new wave with organic architecture of F.L. Wright. His style was a synthesis — not a new movement. Beautiful, but hard to teach or categorize.</p>
@@ -894,6 +1062,13 @@
     <div id="modal-mendelsohn_card_4_2" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_4_2')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_4_2')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_4_2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Organic Architecture and F.L. Wright</h3>
             <p class="answer">An architectural approach associated with Frank Lloyd Wright — outstanding architect of the early 20th century. Mendelsohn visited America in 1924 and met Wright personally. American architecture evoked genuine enthusiasm in Mendelsohn. Based on the trip, he published "America: A Picture Book for an Architect" (1926), analyzing 82 photographs.</p>
@@ -918,6 +1093,13 @@
     <div id="modal-mendelsohn_card_4_3" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_4_3')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_4_3')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_4_3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>American Period</h3>
             <p class="answer">Unlike Gropius and Mies van der Rohe, whose talent sparkled with new facets in the USA, Mendelsohn concentrated on modest structures for Jewish organizations and lectures. His most famous American work: Maimonides Hospital in San Francisco (1946-1950) with horizontal balcony rows. He also designed synagogues in St. Louis, Cleveland, Grand Rapids, and St. Paul.</p>
@@ -942,6 +1124,13 @@
     <div id="modal-mendelsohn_card_4_3_1" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_4_3_1')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_4_3_1')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_4_3_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Maimonides Hospital</h3>
             <p class="answer">Jewish hospital in San Francisco, built 1946-1950. True to his style, Mendelsohn surrounded it with continuous horizontal rows of far-projecting balconies — they provided fresh air access. Over time, the balconies were enclosed, distorting the author's original design.</p>
@@ -963,6 +1152,13 @@
     <div id="modal-mendelsohn_card_4_4" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_4_4')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_4_4')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_4_4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Lost Buildings</h3>
             <p class="answer">The fate of most Mendelsohn buildings is unenviable. The Jewish children's center in Essen was destroyed November 4, 1938, during Kristallnacht. Many buildings were destroyed during the war, some dismantled after, some rebuilt beyond recognition. On June 17, 1953 — just before his death — Columbus House on Potsdamer Platz in Berlin, one of his best works, burned during the anti-communist uprising in East Germany.</p>
@@ -987,6 +1183,13 @@
     <div id="modal-mendelsohn_card_4_4_1" class="modal" onclick="closeIfBackground(event, 'mendelsohn_card_4_4_1')">
         <div class="modal-content mendelsohn">
             <button class="close-btn" onclick="closeModal('mendelsohn_card_4_4_1')">×</button>
+            <div class="view-counter" id="counter-mendelsohn_card_4_4_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge mendelsohn">Erich Mendelsohn</span>
             <h3>Leningrad Factory</h3>
             <p class="answer">Like Le Corbusier, Mendelsohn built one building in the Soviet Union. He visited in 1925. His project — a factory on Petrogradskaya Side in Leningrad — was not fully realized and underwent significant changes. Mendelsohn renounced authorship. Nevertheless, the power substation building indicates his style, and it's considered a gem of Leningrad constructivism.</p>
@@ -1008,6 +1211,13 @@
     <div id="modal-weizmann_card_1" class="modal" onclick="closeIfBackground(event, 'weizmann_card_1')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_1')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>The Weizmann Family</h3>
             <p class="answer">Chaim Weizmann was born in 1874 in Motol, Belarus. Studied in Germany and Switzerland, became a biochemist, received doctorate at 25. His scientific discoveries helped Britain in World War I — he found a plant substitute for acetone production. This gave him connections in ruling circles. Led the Zionist Organization for 26 years (1920-1946). His wife Vera Khatzman was born in 1881 in Rostov-on-Don, became a pediatrician, co-founded WIZO. They married in 1906, had two sons: Benjamin (1907) and Michael (1916). Michael, a RAF pilot, went missing in 1942 over France.</p>
@@ -1038,6 +1248,13 @@
     <div id="modal-weizmann_card_1_1" class="modal" onclick="closeIfBackground(event, 'weizmann_card_1_1')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_1_1')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_1_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Weizmann's Scientific Work</h3>
             <p class="answer">Weizmann developed a new method for obtaining butyl alcohol. During World War I, he helped Britain find a plant-based substitute for calcium acetate used in acetone production — supplies from Europe and USA were blocked by the German fleet. This invention gave him connections in ruling circles, which became an ace in his political career. His inventions were used by industry, including automobile manufacturing. Patents allowed him to live comfortably for life.</p>
@@ -1056,6 +1273,13 @@
     <div id="modal-weizmann_card_1_2" class="modal" onclick="closeIfBackground(event, 'weizmann_card_1_2')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_1_2')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_1_2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Leader of Zionist Movement</h3>
             <p class="answer">Weizmann actively participated in establishing the Jewish national movement. He participated in Zionist congresses, where he opposed Herzl — particularly sharp was his disagreement with the Uganda resettlement plan. In 1920, he became chairman of the Zionist Organization and held this position until 1946 (with a break 1931-1935). In 1949, he became Israel's first president.</p>
@@ -1071,6 +1295,13 @@
     <div id="modal-weizmann_card_1_3" class="modal" onclick="closeIfBackground(event, 'weizmann_card_1_3')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_1_3')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_1_3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Vera Weizmann</h3>
             <p class="answer">Vera Khatzman was born in 1881 in Rostov-on-Don, Russia, into a prosperous family. She studied in Switzerland where she met Chaim. Became a pediatrician. They married in 1906. She co-founded WIZO (Women's International Zionist Organization). A tough and unyielding person — she declared a real "war of attrition" on Mendelsohn during construction, demanding increased house area while reducing costs. Weizmann had to act as arbiter between his wife and the architect. Vera outlived Chaim by 14 years and is buried next to him.</p>
@@ -1098,6 +1329,13 @@
     <div id="modal-weizmann_card_1_4" class="modal" onclick="closeIfBackground(event, 'weizmann_card_1_4')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_1_4')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_1_4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>The Weizmann Sons</h3>
             <p class="answer">In 1907 son Benjamin was born, in 1916 — second son Michael. Michael was a pilot in the Royal Air Force and went missing in 1942 during combat operations off the southwestern coast of France. The memorial stone on the Weizmanns' grave is a miniature copy of standard British military cemetery obelisk. At Vera's request, this was done in memory of Michael.</p>
@@ -1113,6 +1351,13 @@
     <div id="modal-weizmann_card_1_5" class="modal" onclick="closeIfBackground(event, 'weizmann_card_1_5')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_1_5')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_1_5">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Why Rehovot</h3>
             <p class="answer">Weizmann twice tried to continue his scientific career in Palestine — at Technion in Haifa and Hebrew University in Jerusalem — but failed. He advocated for opening a research institute focused on chemical fertilizers for arid soils. British entrepreneur Israel Sieff funded it. In April 1934, the institute opened in Rehovot, where a small wheat research institute already existed. Weizmann became president of the institute. A plot of 11 acres was purchased on an elevated hill near the institute for 5,000 pounds sterling.</p>
@@ -1140,6 +1385,13 @@
     <div id="modal-weizmann_card_1_5_1" class="modal" onclick="closeIfBackground(event, 'weizmann_card_1_5_1')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_1_5_1')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_1_5_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>The Hill with a View</h3>
             <p class="answer">The plot was purchased on an elevated hill near the institute buildings, then planted with citrus groves. From the top, a magnificent view opened up — to the west the Mediterranean Sea was visible, to the east the ridges of the Judean Mountains. By the 1960s, this view was hidden by new buildings and trees.</p>
@@ -1152,6 +1404,13 @@
     <div id="modal-weizmann_card_2" class="modal" onclick="closeIfBackground(event, 'weizmann_card_2')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_2')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Mendelsohn's First Palestine Project</h3>
             <p class="answer">Architect Erich Mendelsohn, who had left Germany after the Nazis came to power. In 1934 Weizmann approached him in England. Mendelsohn visited Rehovot, studied the site, presented two comprehensive projects including interiors and garden layout. The house was meant to demonstrate Weizmann's high status — a place to receive foreign guests while remaining residential. This was Mendelsohn's first building in Palestine, a manifesto before a new career stage. He lived in Jerusalem 1935-1941, completed 11 projects. Disappointed at not becoming chief architect of British Palestine, he later left for USA. Died in 1953.</p>
@@ -1185,6 +1444,13 @@
     <div id="modal-weizmann_card_2_1" class="modal" onclick="closeIfBackground(event, 'weizmann_card_2_1')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_2_1')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_2_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Escape from Germany</h3>
             <p class="answer">Mendelsohn left Germany after the Nazis came to power. He opened an office in England.</p>
@@ -1206,6 +1472,13 @@
     <div id="modal-weizmann_card_2_2" class="modal" onclick="closeIfBackground(event, 'weizmann_card_2_2')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_2_2')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_2_2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Eleven Palestine Projects</h3>
             <p class="answer">During 1935-1941, Mendelsohn completed 11 projects in Palestine. The Weizmann House was his first building there, described as a manifesto before a new career stage.</p>
@@ -1227,6 +1500,13 @@
     <div id="modal-weizmann_card_2_3" class="modal" onclick="closeIfBackground(event, 'weizmann_card_2_3')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_2_3')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_2_3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Departure to USA</h3>
             <p class="answer">In the late 1930s, construction volumes in Palestine fell sharply. Weizmann made significant efforts to provide Mendelsohn with new commissions, but they proved futile. In 1941, despairing of finding application for his talent, Mendelsohn left for the USA. Perhaps this was a hasty step — all doors would have been open to him in the young state eight years later. He died in 1953 in San Francisco.</p>
@@ -1251,6 +1531,13 @@
     <div id="modal-weizmann_card_2_3_1" class="modal" onclick="closeIfBackground(event, 'weizmann_card_2_3_1')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_2_3_1')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_2_3_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>After Mendelsohn</h3>
             <p class="answer">The vacant place of the master was taken by Arieh Sharon, appointed head of the government planning department. Using his experience designing Soviet new towns, Sharon filled the country with faceless rows of boxes that determined the face of many Israeli cities.</p>
@@ -1272,6 +1559,13 @@
     <div id="modal-weizmann_card_2_4" class="modal" onclick="closeIfBackground(event, 'weizmann_card_2_4')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_2_4')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_2_4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Purpose of the House</h3>
             <p class="answer">According to Mendelsohn's concept, the building was intended to demonstrate the high status of its owner. Weizmann could receive high-ranking guests, including foreign ones. At the same time, the house was to remain residential. Mendelsohn attached great importance to climatic, topographic, and cultural context.</p>
@@ -1293,6 +1587,13 @@
     <div id="modal-weizmann_card_3" class="modal" onclick="closeIfBackground(event, 'weizmann_card_3')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_3')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Mediterranean Modernism</h3>
             <p class="answer">Mendelsohn criticized Tel Aviv architects for neglecting local traditions. He rejected both International Style imposition and eclectic East-West synthesis. His concept: combine modern architecture with traditional Mediterranean construction — internal space organization, climate features, Eastern family traditions. Weizmann wanted modesty, considered a mansion unethical given Jewish population's difficult situation. Result: blank external walls (modesty + heat protection), inner courtyard with pool (ancient patio principle), rooms with sliding windows facing water. The three-story spiral staircase tower separates public and private spaces — the only time Mendelsohn used a tower in a private house. Sometimes compared to a ship, with the tower as captain's bridge.</p>
@@ -1338,6 +1639,13 @@
     <div id="modal-weizmann_card_3_1" class="modal" onclick="closeIfBackground(event, 'weizmann_card_3_1')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_3_1')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_3_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Criticism of International Style</h3>
             <p class="answer">Mendelsohn criticized architects designing in Tel Aviv who neglected the traditions of the place where they were building. According to him, representatives of the International Style had no right to impose their vision of architecture on the land of Israel. He also distanced himself from eclecticism — a movement searching for synergistic style uniting East and West. Such approach achieved only external similarity and was outdated for an innovative architect.</p>
@@ -1359,6 +1667,13 @@
     <div id="modal-weizmann_card_3_2" class="modal" onclick="closeIfBackground(event, 'weizmann_card_3_2')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_3_2')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_3_2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>The Inner Courtyard</h3>
             <p class="answer">Three main building sections form an enclosed courtyard with a pool. All rooms in the single-story side wings facing the courtyard — the library, Weizmann's private office, another room — were designed with large sliding windows through which a view of the water opens. On the sides of the pool are shade-giving colonnades. Such patios have been known since ancient times, suited to subtropical climate.</p>
@@ -1374,6 +1689,13 @@
     <div id="modal-weizmann_card_3_2_1" class="modal" onclick="closeIfBackground(event, 'weizmann_card_3_2_1')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_3_2_1')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_3_2_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Rooms Around the Pool</h3>
             <p class="answer">All rooms in the single-story side wings facing the courtyard: the library, Weizmann's private office, and another room. They were designed with large sliding windows through which a view of the water opens.</p>
@@ -1386,6 +1708,13 @@
     <div id="modal-weizmann_card_3_3" class="modal" onclick="closeIfBackground(event, 'weizmann_card_3_3')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_3_3')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_3_3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>The Staircase Tower</h3>
             <p class="answer">An impressive three-story spiral staircase tower — passage from floor to floor is only possible through it. First floor: rooms for receiving visitors (generally not admitted elsewhere). Second floor: bedrooms of the Weizmanns and sons. Third floor: small guest room. This achieves emphatic separation of public and residential spaces. From outside, the tower serves as vertical dominant, emphasizing owner's status. Sometimes compared to a ship's captain's bridge. This is the only time Mendelsohn used a tower in a private house.</p>
@@ -1410,6 +1739,13 @@
     <div id="modal-weizmann_card_3_3_1" class="modal" onclick="closeIfBackground(event, 'weizmann_card_3_3_1')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_3_3_1')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_3_3_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Hierarchy of Spaces</h3>
             <p class="answer">Mendelsohn's design is emphatically hierarchical. First floor: rooms for receiving visitors — they were generally not admitted to other parts. Second floor: bedrooms of the Weizmanns and their sons. Third floor of the tower: a small guest room. Passage between floors only through the spiral staircase — emphatic separation of public and residential.</p>
@@ -1431,6 +1767,13 @@
     <div id="modal-weizmann_card_3_4" class="modal" onclick="closeIfBackground(event, 'weizmann_card_3_4')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_3_4')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_3_4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Materials and Finishing</h3>
             <p class="answer">Mendelsohn insisted on quality building materials despite Vera's protests about price. The floor in the rooms was laid with so-called Hebron marble. Only individual interior elements were made according to Mendelsohn's designs — doors, built-in cabinets and shelves, fireplaces. Paths leading to the building were designed so guests could view the house from all sides.</p>
@@ -1458,6 +1801,13 @@
     <div id="modal-weizmann_card_3_4_1" class="modal" onclick="closeIfBackground(event, 'weizmann_card_3_4_1')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_3_4_1')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_3_4_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Approach Paths</h3>
             <p class="answer">Mendelsohn paid special attention to the paths leading to the building. They are designed so that guests could view the house from all sides before entering.</p>
@@ -1479,6 +1829,13 @@
     <div id="modal-weizmann_card_3_5" class="modal" onclick="closeIfBackground(event, 'weizmann_card_3_5')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_3_5')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_3_5">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>The Furniture War</h3>
             <p class="answer">The Weizmanns and Mendelsohn could not agree on the final project for a long time. Weizmann objected to an expensive mansion, considering it unethical. Vera demanded increased area while reducing costs — a "war of attrition." After construction was completed, Vera outsmarted Mendelsohn: she ordered furniture from another architect. Mendelsohn insisted that good taste required stylistic completeness — exterior and interiors should form a unified whole. But Vera preferred aristocratic early 20th century style with its conservatism and pretension to luxury. Antique furniture was also ordered from London.</p>
@@ -1503,6 +1860,13 @@
     <div id="modal-weizmann_card_3_5_1" class="modal" onclick="closeIfBackground(event, 'weizmann_card_3_5_1')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_3_5_1')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_3_5_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Mendelsohn's Interior Elements</h3>
             <p class="answer">Only individual interior elements were made according to Mendelsohn's designs: doors, built-in cabinets and shelves, fireplaces. All furniture was ordered by Vera from another architect in aristocratic style.</p>
@@ -1524,6 +1888,13 @@
     <div id="modal-weizmann_card_3_6" class="modal" onclick="closeIfBackground(event, 'weizmann_card_3_6')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_3_6')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_3_6">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Blank Walls — Modesty and Climate</h3>
             <p class="answer">Blank walls serve two purposes. First, to make the building modest as Weizmann wanted, and instill in visitors a sense of calm and the importance of silence for the owner. Second, small external windows are a tribute to the hot climate — the architect wanted maximum natural lighting but had to prevent overheating. Air conditioning was unaffordable even for the wealthy Weizmanns.</p>
@@ -1545,6 +1916,13 @@
     <div id="modal-weizmann_card_3_7" class="modal" onclick="closeIfBackground(event, 'weizmann_card_3_7')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_3_7')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_3_7">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Vera's Flower Room</h3>
             <p class="answer">An exception to the overall composition: a small room at the building's entrance designed specifically for Vera, who loved to arrange bouquets. Flowers delivered to her and necessary equipment were stored here. To enter, one must pass through the cloakroom.</p>
@@ -1557,6 +1935,13 @@
     <div id="modal-weizmann_card_3_8" class="modal" onclick="closeIfBackground(event, 'weizmann_card_3_8')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_3_8')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_3_8">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Mendelsohn vs Tel Aviv Architects</h3>
             <p class="answer">After 70 years, an unprofessional eye will hardly detect the difference between Rehovot and Tel Aviv international style buildings. But the differences were conceptual. Mendelsohn tried to "embed" traditional motifs into modern architecture — primarily the internal space organization with windows facing the courtyard. Young Tel Aviv architects sought to build a new world in a new country. Mendelsohn disagreed: along with diaspora sentimentality, local tradition was also forgotten.</p>
@@ -1578,6 +1963,13 @@
     <div id="modal-weizmann_card_4" class="modal" onclick="closeIfBackground(event, 'weizmann_card_4')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_4')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>From Private Villa to Museum</h3>
             <p class="answer">Construction completed end of 1936. The Weizmanns lived only 10 days and returned to England. Came back in 1944 for Chaim's 70th birthday — the institute was named after him. Finally moved in 1949 when Weizmann became Israel's first president (February 16, 1949). The house became official presidential residence where foreign representatives were received. Locals called it "the White House." Weizmann died November 9, 1952. New president Ben-Zvi refused to move from Jerusalem — residence transferred to the capital. Vera outlived Chaim by 14 years. Both are buried in the garden. Since 1978 — a museum.</p>
@@ -1614,6 +2006,13 @@
     <div id="modal-weizmann_card_4_1" class="modal" onclick="closeIfBackground(event, 'weizmann_card_4_1')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_4_1')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_4_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>First Visit</h3>
             <p class="answer">Construction completed at the end of 1936. The Weizmann family lived in it for only 10 days and returned to England.</p>
@@ -1632,6 +2031,13 @@
     <div id="modal-weizmann_card_4_2" class="modal" onclick="closeIfBackground(event, 'weizmann_card_4_2')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_4_2')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_4_2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>The Weizmann Institute</h3>
             <p class="answer">Weizmann advocated for opening a research institute focused on chemical fertilizers for arid soils. British entrepreneur Israel Sieff funded it. In April 1934, the institute opened in Rehovot, named in memory of Sieff's deceased son Daniel. In 1944, during Weizmann's 70th birthday celebration, the institute was renamed after Weizmann himself. The house was built on an 11-acre plot near the institute buildings.</p>
@@ -1647,6 +2053,13 @@
     <div id="modal-weizmann_card_4_3" class="modal" onclick="closeIfBackground(event, 'weizmann_card_4_3')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_4_3')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_4_3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Presidential Residence</h3>
             <p class="answer">On February 16, 1949, Chaim Weizmann was confirmed as Israel's first president. Since then, the building in Rehovot served as official residence where he received representatives of foreign states. Locals called it "the White House." After Weizmann's death in 1952, new president Yitzhak Ben-Zvi refused to move from his modest Jerusalem apartment. The residence transferred to the capital.</p>
@@ -1671,6 +2084,13 @@
     <div id="modal-weizmann_card_4_3_1" class="modal" onclick="closeIfBackground(event, 'weizmann_card_4_3_1')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_4_3_1')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_4_3_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Transfer to Jerusalem</h3>
             <p class="answer">New President Yitzhak Ben-Zvi refused to move from his modest apartment in Jerusalem. The state accommodated him and purchased a mansion in the Jerusalem neighborhood of Rehavia with budget funds, not far from his home. Since then, the presidential residence is in Jerusalem.</p>
@@ -1692,6 +2112,13 @@
     <div id="modal-weizmann_card_4_4" class="modal" onclick="closeIfBackground(event, 'weizmann_card_4_4')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_4_4')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_4_4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>The Weizmann Grave</h3>
             <p class="answer">Chaim Weizmann died November 9, 1952. His grave is located in the garden not far from the house. Vera, who outlived him by 14 years, is buried next to him. The memorial stone is a miniature copy of standard British military cemetery obelisk — at Vera's request, in memory of son Michael.</p>
@@ -1707,6 +2134,13 @@
     <div id="modal-weizmann_card_4_5" class="modal" onclick="closeIfBackground(event, 'weizmann_card_4_5')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_4_5')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_4_5">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>Museum Today</h3>
             <p class="answer">Since 1978, the house operates as a museum. In the late 1990s, restoration was carried out under architect Hillel Schocken. Near the entrance stands the presidential automobile — a 1950 Lincoln Cosmopolitan, one of 18 such cars and the only one outside USA. A gift from American industrialist Henry Ford II.</p>
@@ -1725,6 +2159,13 @@
     <div id="modal-weizmann_card_4_5_1" class="modal" onclick="closeIfBackground(event, 'weizmann_card_4_5_1')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_4_5_1')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_4_5_1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>The Presidential Lincoln</h3>
             <p class="answer">Near the entrance stands a 1950 Lincoln Cosmopolitan used by Weizmann and later his wife. One of 18 cars of this model, and the only one outside the USA. A gift from American industrialist Henry Ford II. In 2001, the car was restored. Instead of a license plate — Israel's state emblem in bronze.</p>
@@ -1740,6 +2181,13 @@
     <div id="modal-weizmann_card_4_5_2" class="modal" onclick="closeIfBackground(event, 'weizmann_card_4_5_2')">
         <div class="modal-content weizmann">
             <button class="close-btn" onclick="closeModal('weizmann_card_4_5_2')">×</button>
+            <div class="view-counter" id="counter-weizmann_card_4_5_2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span class="count">0</span>
+            </div>
             <span class="source-badge weizmann">Weizmann House</span>
             <h3>1990s Restoration</h3>
             <p class="answer">In the late 1990s, restoration work was carried out under architect Hillel Schocken. Exhibits worn by time acquired a second life.</p>
@@ -1751,6 +2199,25 @@
 
     <script>
         let currentModal = null;
+        const viewCounts = JSON.parse(localStorage.getItem('audioguideViewCounts') || '{}');
+        
+        // Initialize counters on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            for (const [id, count] of Object.entries(viewCounts)) {
+                updateCounterDisplay(id, count);
+            }
+        });
+        
+        function updateCounterDisplay(id, count) {
+            const counter = document.getElementById('counter-' + id);
+            if (counter) {
+                counter.querySelector('.count').textContent = count;
+            }
+        }
+        
+        function saveViewCounts() {
+            localStorage.setItem('audioguideViewCounts', JSON.stringify(viewCounts));
+        }
         
         function showModal(id) {
             if (currentModal) {
@@ -1759,6 +2226,11 @@
             currentModal = id;
             const modal = document.getElementById('modal-' + id);
             if (modal) {
+                // Increment view count
+                viewCounts[id] = (viewCounts[id] || 0) + 1;
+                saveViewCounts();
+                updateCounterDisplay(id, viewCounts[id]);
+                
                 modal.style.display = 'block';
                 document.body.style.overflow = 'hidden';
                 modal.scrollTop = 0;
