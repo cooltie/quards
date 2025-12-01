@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erich Mendelsohn - Guess What?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .center-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .center-card h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .center-card p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .questions-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .question-button {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: left;
+            animation: slideIn 0.5s ease-in;
+        }
+
+        .question-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .question-button.coming-soon {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffc107;
+            cursor: default;
+        }
+
+        .question-button.coming-soon:hover {
+            background: #ffe69c;
+            color: #856404;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(255,193,7,0.3);
+        }
+
+        .question-button h3 {
+            font-size: 1.2em;
+            margin-bottom: 0;
+        }
+
+        .answer-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-in;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .answer-content {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            margin: 40px auto;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .answer-content h3 {
+            color: #667eea;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+        }
+
+        .answer-content p {
+            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        .nested-questions {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .nested-questions h4 {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .nested-button {
+            display: block;
+            width: 100%;
+            background: #f8f9ff;
+            border: 2px solid #e0e5ff;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-size: 1em;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .nested-button:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .nested-button.coming-soon {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffc107;
+            cursor: default;
+        }
+
+        .nested-button.coming-soon:hover {
+            background: #ffe69c;
+            color: #856404;
+            border-color: #ffc107;
+            transform: translateX(3px);
+        }
+
+        .coming-soon-label {
+            font-size: 0.8em;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        .close-button:hover {
+            background: #e0e0e0;
+            transform: rotate(90deg);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+        }
+
+        .back-button {
+            background: rgba(0, 0, 0, 0.05);
+            color: #666;
+            border: none;
+            border-radius: 15px;
+            padding: 6px 12px;
+            font-size: 0.85em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-button:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .view-counter {
+            background: rgba(0, 0, 0, 0.05);
+            color: #666;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .view-counter svg {
+            width: 16px;
+            height: 16px;
+            opacity: 0.7;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .center-card, .answer-content {
+                padding: 20px;
+            }
+
+            .answer-modal {
+                padding: 10px;
+            }
+
+            .close-button {
+                width: 35px;
+                height: 35px;
+                top: 15px;
+                right: 15px;
+            }
+
+            .modal-footer {
+                margin-top: 20px;
+                padding-top: 15px;
+            }
+
+            .back-button, .view-counter {
+                font-size: 0.75em;
+                padding: 5px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤔 Guess What?</h1>
+        </div>
+
+        <div class="center-card">
+            <h2>Erich Mendelsohn</h2>
+            <p>
+                German architect (1887-1953), one of the most significant figures of 20th century modernism. Famous for Einstein Tower and department stores across Europe. Fled Nazi Germany in 1933, worked in England, Palestine (1935-1941), and USA. Known for his signature rounded corners and dynamic horizontals.
+            </p>
+        </div>
+
+        <div class="questions-grid">
+            <button class="question-button" onclick="showAnswer('biography')" style="animation-delay: 0.1s">
+                <h3>Who was Erich Mendelsohn?</h3>
+            </button>
+
+            <button class="question-button" onclick="showAnswer('famous_works')" style="animation-delay: 0.2s">
+                <h3>What made him famous?</h3>
+            </button>
+
+            <button class="question-button" onclick="showAnswer('nazi_escape')" style="animation-delay: 0.30000000000000004s">
+                <h3>Why did he leave Germany?</h3>
+            </button>
+
+            <button class="question-button" onclick="showAnswer('palestine_period')" style="animation-delay: 0.4s">
+                <h3>What did he build in Palestine?</h3>
+            </button>
+
+            <button class="question-button" onclick="showAnswer('philosophy')" style="animation-delay: 0.5s">
+                <h3>What was his architectural philosophy?</h3>
+            </button>
+
+            <button class="question-button" onclick="showAnswer('usa_period')" style="animation-delay: 0.6000000000000001s">
+                <h3>Where did he end up?</h3>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Modal windows -->
+
+    <!-- Who was Erich Mendelsohn? -->
+    <div id="modal-biography" class="answer-modal" onclick="closeIfBackground(event, 'biography')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('biography')">×</button>
+            <h3>Who was Erich Mendelsohn?</h3>
+            <p>
+                Born March 21, 1887 in Allenstein, East Prussia (now Polish Olsztyn) into a prosperous Jewish family. Studied at Technical University in Charlottenburg (Berlin) and Fischer's workshop in Munich (1907-1911). Participated in 'Blue Rider' expressionist group. Served as ambulance driver in WWI, was wounded. After demobilization, opened office in Berlin.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('biography-blue_rider')">
+                    → What influenced his early work?
+                </button>
+                <button class="nested-button" onclick="showAnswer('biography-first_commission')">
+                    → What was his first commission?
+                </button>
+                <button class="nested-button" onclick="showAnswer('biography-career_start')">
+                    → How did his career start?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="closeModal('biography')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-biography">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What influenced his early work? -->
+    <div id="modal-biography-blue_rider" class="answer-modal" onclick="closeIfBackground(event, 'biography-blue_rider')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('biography-blue_rider')">×</button>
+            <h3>What influenced his early work?</h3>
+            <p>
+                Participated in 'Blue Rider' group in Munich - German expressionist movement that significantly influenced young Mendelsohn. His first projects executed in characteristic expressionist style. Max Pechstein, famous expressionist artist, painted portrait of Mendelsohn's fiancée Luise Maas in 1914. This artistic environment shaped his unique approach to architecture.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('biography-blue_rider-expressionism')">
+                    → What is expressionism in architecture?
+                </button>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → Who was Luise Maas? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('biography')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-biography-blue_rider">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What is expressionism in architecture? -->
+    <div id="modal-biography-blue_rider-expressionism" class="answer-modal" onclick="closeIfBackground(event, 'biography-blue_rider-expressionism')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('biography-blue_rider-expressionism')">×</button>
+            <h3>What is expressionism in architecture?</h3>
+            <p>
+                Architectural movement emphasizing emotional expression through form. Used bold, sculptural shapes and plastic properties of materials. Blue Rider group in Munich combined expressionist painting with architectural ideas. Mendelsohn's Einstein Tower recognized as most significant expressionist construction. Style oriented toward aesthetic perception while Mendelsohn sought to combine expressiveness with functionality.
+            </p>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('biography-blue_rider')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-biography-blue_rider-expressionism">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What was his first commission? -->
+    <div id="modal-biography-first_commission" class="answer-modal" onclick="closeIfBackground(event, 'biography-first_commission')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('biography-first_commission')">×</button>
+            <h3>What was his first commission?</h3>
+            <p>
+                While still a student, designed building at Jewish cemetery in his hometown Allenstein. The building survived to present day with memorial plaque installed. This early project showed promise of architectural talent. After WWI service and demobilization, opened Berlin office where career truly began.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('biography-first_commission-cemetery_building')">
+                    → Does the cemetery building still exist?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('biography')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-biography-first_commission">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Does the cemetery building still exist? -->
+    <div id="modal-biography-first_commission-cemetery_building" class="answer-modal" onclick="closeIfBackground(event, 'biography-first_commission-cemetery_building')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('biography-first_commission-cemetery_building')">×</button>
+            <h3>Does the cemetery building still exist?</h3>
+            <p>
+                Yes, building at Jewish cemetery in Allenstein (now Olsztyn, Poland) survived to present day. Memorial plaque installed on it. This was his very first commission while still a student, showing early architectural talent.
+            </p>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('biography-first_commission')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-biography-first_commission-cemetery_building">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- How did his career start? -->
+    <div id="modal-biography-career_start" class="answer-modal" onclick="closeIfBackground(event, 'biography-career_start')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('biography-career_start')">×</button>
+            <h3>How did his career start?</h3>
+            <p>
+                After demobilization from WWI, established office in Berlin. His cycle 'Architecture of Steel and Reinforced Concrete' attracted public attention. Commissions began arriving. This launched career of one of 20th century's most significant architects, though his name remains less known than Gropius, Mies van der Rohe, or Le Corbusier.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('biography-career_start-fame_reasons')">
+                    → Why is he less famous than contemporaries?
+                </button>
+                <button class="nested-button" onclick="showAnswer('biography-career_start-functional_dynamics')">
+                    → What was his architectural slogan?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('biography')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-biography-career_start">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Why is he less famous than contemporaries? -->
+    <div id="modal-biography-career_start-fame_reasons" class="answer-modal" onclick="closeIfBackground(event, 'biography-career_start-fame_reasons')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('biography-career_start-fame_reasons')">×</button>
+            <h3>Why is he less famous than contemporaries?</h3>
+            <p>
+                Mendelsohn didn't create new movement or school - stood somewhat apart. His authorship easily recognizable but was synthesis of other, more radical movements. Had fewer followers than Mies van der Rohe's 'less is more' or Le Corbusier's urban planning visions. Lacked grandiose plans for transforming living environment that made others famous.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('biography-career_start-fame_reasons-functional_dynamics')">
+                    → What was his architectural slogan?
+                </button>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → Who influenced him? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('biography-career_start')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-biography-career_start-fame_reasons">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What was his architectural slogan? -->
+    <div id="modal-biography-career_start-fame_reasons-functional_dynamics" class="answer-modal" onclick="closeIfBackground(event, 'biography-career_start-fame_reasons-functional_dynamics')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('biography-career_start-fame_reasons-functional_dynamics')">×</button>
+            <h3>What was his architectural slogan?</h3>
+            <p>
+                Proposed 'functional dynamics' slogan - sounded beautiful but was reconciliatory between strict functionality of new architectural wave and organic architecture of F.L. Wright. This synthesis approach set him apart from more radical movements. Had fewer followers than contemporaries' clearer slogans like Mies van der Rohe's 'less is more'.
+            </p>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('biography-career_start-fame_reasons')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-biography-career_start-fame_reasons-functional_dynamics">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What was his architectural slogan? -->
+    <div id="modal-biography-career_start-functional_dynamics" class="answer-modal" onclick="closeIfBackground(event, 'biography-career_start-functional_dynamics')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('biography-career_start-functional_dynamics')">×</button>
+            <h3>What was his architectural slogan?</h3>
+            <p>
+                Proposed 'functional dynamics' slogan - sounded beautiful but was reconciliatory between strict functionality of new architectural wave and organic architecture of F.L. Wright. This synthesis approach set him apart from more radical movements. Had fewer followers than contemporaries' clearer slogans like Mies van der Rohe's 'less is more'.
+            </p>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('biography-career_start')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-biography-career_start-functional_dynamics">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What made him famous? -->
+    <div id="modal-famous_works" class="answer-modal" onclick="closeIfBackground(event, 'famous_works')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('famous_works')">×</button>
+            <h3>What made him famous?</h3>
+            <p>
+                Einstein Tower in Potsdam (1919-1921) made him famous - recognized as most significant expressionist construction. Later, department stores across Europe became his signature: Schocken stores in Stuttgart, Chemnitz, Nuremberg. Also cinemas like 'Universum' in Berlin (1925). Peak fame 1920s-early 1930s - almost every work was new word in architecture.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('famous_works-einstein_tower')">
+                    → What is Einstein Tower?
+                </button>
+                <button class="nested-button" onclick="showAnswer('famous_works-department_stores')">
+                    → Why were his department stores special?
+                </button>
+                <button class="nested-button" onclick="showAnswer('famous_works-schocken')">
+                    → Who was Salman Schocken?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="closeModal('famous_works')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-famous_works">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What is Einstein Tower? -->
+    <div id="modal-famous_works-einstein_tower" class="answer-modal" onclick="closeIfBackground(event, 'famous_works-einstein_tower')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('famous_works-einstein_tower')">×</button>
+            <h3>What is Einstein Tower?</h3>
+            <p>
+                Laboratory in Potsdam near Berlin (1919-1921) - his first serious work. Tower plasticity 'as if carved from monolith' connected to semantic association: Einstein - ein Stein (stone in German). First to use reinforced concrete's plastic properties so boldly since Gaudí. Goal: combine expressiveness and functionality. Required constant maintenance, extensively renovated. Ironically, used brick due to concrete shortage in post-war Germany.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → How does it relate to Gaudí's work? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+                <button class="nested-button" onclick="showAnswer('famous_works-einstein_tower-construction_technique')">
+                    → What was Mendelsohn's construction technique?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('famous_works')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-famous_works-einstein_tower">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What was Mendelsohn's construction technique? -->
+    <div id="modal-famous_works-einstein_tower-construction_technique" class="answer-modal" onclick="closeIfBackground(event, 'famous_works-einstein_tower-construction_technique')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('famous_works-einstein_tower-construction_technique')">×</button>
+            <h3>What was Mendelsohn's construction technique?</h3>
+            <p>
+                First to boldly use plastic properties of reinforced concrete since Gaudí, but with different goal: combine expressiveness and functionality, not just aesthetic perception. Einstein Tower intended to be carved from monolith. Due to concrete shortage in post-war Germany, actually used brick with concrete as facing. Buildings required constant maintenance.
+            </p>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('famous_works-einstein_tower')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-famous_works-einstein_tower-construction_technique">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Why were his department stores special? -->
+    <div id="modal-famous_works-department_stores" class="answer-modal" onclick="closeIfBackground(event, 'famous_works-department_stores')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('famous_works-department_stores')">×</button>
+            <h3>Why were his department stores special?</h3>
+            <p>
+                Mendelsohn's talent most fully manifested in large department stores - fashionable across Europe then. Signature style: dynamic horizontals with powerful asymmetrically placed accents, ribbon windows, rounded corners. Schocken store in Stuttgart (1926) called 'one of best department store solutions of that time' - achieved complete unity of external appearance and internal content.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('famous_works-department_stores-signature_style')">
+                    → What are his signature architectural features?
+                </button>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → Where did he build stores? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+                <button class="nested-button" onclick="showAnswer('famous_works-department_stores-schocken')">
+                    → Who was Salman Schocken?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('famous_works')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-famous_works-department_stores">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What are his signature architectural features? -->
+    <div id="modal-famous_works-department_stores-signature_style" class="answer-modal" onclick="closeIfBackground(event, 'famous_works-department_stores-signature_style')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('famous_works-department_stores-signature_style')">×</button>
+            <h3>What are his signature architectural features?</h3>
+            <p>
+                Rounded corners present in almost all buildings - glass shell around spiral staircase, curved windows, or blank wall corners. Dynamic horizontals breathing dynamism, not repose. Ribbon windows creating contrasting play. Powerful asymmetrically placed accents. In department stores, style most vividly expressed. Favorite technique: combination of extended building with rounded stairwell.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → How did this differ from Mies van der Rohe? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('famous_works-department_stores')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-famous_works-department_stores-signature_style">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Who was Salman Schocken? -->
+    <div id="modal-famous_works-department_stores-schocken" class="answer-modal" onclick="closeIfBackground(event, 'famous_works-department_stores-schocken')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('famous_works-department_stores-schocken')">×</button>
+            <h3>Who was Salman Schocken?</h3>
+            <p>
+                Major book publisher and owner of chain stores in Germany. Long-time Mendelsohn client - architect built stores in Nuremberg, Stuttgart, Chemnitz. Particularly productive collaboration. After Nazis came to power, Schocken forced to move to Palestine. In 1935, invited Mendelsohn to follow - thus began Palestinian chapter in architect's biography.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('famous_works-department_stores-schocken-schocken_palestine_projects')">
+                    → What did Mendelsohn build for Schocken in Palestine?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('famous_works-department_stores')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-famous_works-department_stores-schocken">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What did Mendelsohn build for Schocken in Palestine? -->
+    <div id="modal-famous_works-department_stores-schocken-schocken_palestine_projects" class="answer-modal" onclick="closeIfBackground(event, 'famous_works-department_stores-schocken-schocken_palestine_projects')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('famous_works-department_stores-schocken-schocken_palestine_projects')">×</button>
+            <h3>What did Mendelsohn build for Schocken in Palestine?</h3>
+            <p>
+                Schocken villa (1934-1936, now Rubin Academy of Music) in Jerusalem and Schocken Library (1935-1936) also in Jerusalem. Library particularly notable for its design - modest exterior but sophisticated interior spatial organization. Both projects exemplify Mendelsohn's philosophy of combining modern architecture with Mediterranean climate considerations and local context.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → What makes Schocken Library special? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('famous_works-department_stores-schocken')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-famous_works-department_stores-schocken-schocken_palestine_projects">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Who was Salman Schocken? -->
+    <div id="modal-famous_works-schocken" class="answer-modal" onclick="closeIfBackground(event, 'famous_works-schocken')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('famous_works-schocken')">×</button>
+            <h3>Who was Salman Schocken?</h3>
+            <p>
+                Major book publisher and owner of chain stores in Germany. Long-time Mendelsohn client - architect built stores in Nuremberg, Stuttgart, Chemnitz. Particularly productive collaboration. After Nazis came to power, Schocken forced to move to Palestine. In 1935, invited Mendelsohn to follow - thus began Palestinian chapter in architect's biography.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('famous_works-schocken-schocken_palestine_projects')">
+                    → What did Mendelsohn build for Schocken in Palestine?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('famous_works')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-famous_works-schocken">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What did Mendelsohn build for Schocken in Palestine? -->
+    <div id="modal-famous_works-schocken-schocken_palestine_projects" class="answer-modal" onclick="closeIfBackground(event, 'famous_works-schocken-schocken_palestine_projects')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('famous_works-schocken-schocken_palestine_projects')">×</button>
+            <h3>What did Mendelsohn build for Schocken in Palestine?</h3>
+            <p>
+                Schocken villa (1934-1936, now Rubin Academy of Music) in Jerusalem and Schocken Library (1935-1936) also in Jerusalem. Library particularly notable for its design - modest exterior but sophisticated interior spatial organization. Both projects exemplify Mendelsohn's philosophy of combining modern architecture with Mediterranean climate considerations and local context.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → What makes Schocken Library special? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('famous_works-schocken')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-famous_works-schocken-schocken_palestine_projects">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Why did he leave Germany? -->
+    <div id="modal-nazi_escape" class="answer-modal" onclick="closeIfBackground(event, 'nazi_escape')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('nazi_escape')">×</button>
+            <h3>Why did he leave Germany?</h3>
+            <p>
+                After Nazis came to power in 1933, Jew and communist Mendelsohn forced to leave like many cultural figures. Breaking with Germany, shortened name from Erich to Eric. Moved to England (1933), founded joint firm 'Mendelsohn and Chermayeff' with Serge Chermayeff. Built De La Warr Pavilion in Bexhill-on-Sea (1935) - first building in Britain using welded steel frame.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('nazi_escape-england_period')">
+                    → What did he build in England?
+                </button>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → Who was Serge Chermayeff? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → Why did he move to Palestine? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="closeModal('nazi_escape')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-nazi_escape">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What did he build in England? -->
+    <div id="modal-nazi_escape-england_period" class="answer-modal" onclick="closeIfBackground(event, 'nazi_escape-england_period')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('nazi_escape-england_period')">×</button>
+            <h3>What did he build in England?</h3>
+            <p>
+                Main work: De La Warr Pavilion in Bexhill-on-Sea (1935, with Chermayeff). Three-story building between Brighton and Hastings on English Channel shore. Glass walls blur boundary between interior and exterior, emphasizing elongated horizontal lines and stairwell spirals. Combination of extended building with rounded stairwell harmonizes with sea surface. Mendelsohn's favorite artistic technique fully realized.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → What makes this building significant? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('nazi_escape')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-nazi_escape-england_period">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What did he build in Palestine? -->
+    <div id="modal-palestine_period" class="answer-modal" onclick="closeIfBackground(event, 'palestine_period')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('palestine_period')">×</button>
+            <h3>What did he build in Palestine?</h3>
+            <p>
+                Lived in Jerusalem 1935-1941 - six years. Completed eleven projects: Schocken villa and library in Jerusalem, Max Payne School in Tel Aviv, Hadassah Hospital on Mount Scopus, Anglo-Palestine Bank (now Bank Leumi), Weizmann villa in Rehovot, and others. Brightest of architects who moved from Europe to young Jewish yishuv. Work significantly influenced modern Israeli architecture development.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('palestine_period-jerusalem_residence')">
+                    → Where did he live in Jerusalem?
+                </button>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → What was his first project in Palestine? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+                <button class="nested-button" onclick="showAnswer('palestine_period-palestine_invitation')">
+                    → Why did he come to Palestine?
+                </button>
+                <button class="nested-button" onclick="showAnswer('palestine_period-surviving_buildings')">
+                    → What buildings survive today?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="closeModal('palestine_period')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-palestine_period">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Where did he live in Jerusalem? -->
+    <div id="modal-palestine_period-jerusalem_residence" class="answer-modal" onclick="closeIfBackground(event, 'palestine_period-jerusalem_residence')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('palestine_period-jerusalem_residence')">×</button>
+            <h3>Where did he live in Jerusalem?</h3>
+            <p>
+                Initially at King David Hotel where office opened. Then moved to windmill in Rehavia neighborhood. Mill built mid-19th century by Greek Orthodox Church, ceased operation when wind replaced by steam. Reminded Mendelsohn of Einstein Tower. He restored abandoned building, added small one-story wing. First floor: office. Second: residential apartments. Third: personal studio. Hosted social gatherings with British High Commissioner Arthur Wauchope and Zionist leaders.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('palestine_period-jerusalem_residence-windmill_today')">
+                    → Does the windmill still exist?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('palestine_period')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-palestine_period-jerusalem_residence">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Does the windmill still exist? -->
+    <div id="modal-palestine_period-jerusalem_residence-windmill_today" class="answer-modal" onclick="closeIfBackground(event, 'palestine_period-jerusalem_residence-windmill_today')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('palestine_period-jerusalem_residence-windmill_today')">×</button>
+            <h3>Does the windmill still exist?</h3>
+            <p>
+                Yes, the restored windmill at 8 Ramban Street in Rehavia neighborhood, Jerusalem still stands. Mendelsohn restored the abandoned mid-19th century Greek Orthodox Church mill, added one-story wing. Housed his office, residential apartments, and personal studio on top floor where he hosted social gatherings with British officials and Zionist leaders.
+            </p>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('palestine_period-jerusalem_residence')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-palestine_period-jerusalem_residence-windmill_today">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Why did he come to Palestine? -->
+    <div id="modal-palestine_period-palestine_invitation" class="answer-modal" onclick="closeIfBackground(event, 'palestine_period-palestine_invitation')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('palestine_period-palestine_invitation')">×</button>
+            <h3>Why did he come to Palestine?</h3>
+            <p>
+                Not first visit - in 1923 after Einstein Tower success, Pinhas Rutenberg invited him to design power station in Haifa. Project rejected as 'too radical'. In 1935, long-time client Salman Schocken invited him again after Schocken moved from Germany to Palestine. This second attempt successful - Mendelsohn settled in Jerusalem.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → What was the rejected Haifa project? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → Who was Pinhas Rutenberg? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('palestine_period')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-palestine_period-palestine_invitation">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What buildings survive today? -->
+    <div id="modal-palestine_period-surviving_buildings" class="answer-modal" onclick="closeIfBackground(event, 'palestine_period-surviving_buildings')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('palestine_period-surviving_buildings')">×</button>
+            <h3>What buildings survive today?</h3>
+            <p>
+                In Germany: Einstein Tower in Potsdam (heavily renovated), some department stores rebuilt. In Palestine/Israel: Schocken Library and villa in Jerusalem, Weizmann House in Rehovot, Max Payne School in Tel Aviv, Hadassah Hospital on Mount Scopus, Anglo-Palestine Bank building. In England: De La Warr Pavilion in Bexhill. In USA: synagogues in St. Louis, Cleveland, Grand Rapids, St. Paul. Many lost to war, demolition, or reconstruction.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('palestine_period-surviving_buildings-einstein_tower')">
+                    → What is Einstein Tower?
+                </button>
+                <button class="nested-button" onclick="showAnswer('palestine_period-surviving_buildings-windmill_today')">
+                    → Does the windmill still exist?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('palestine_period')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-palestine_period-surviving_buildings">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What is Einstein Tower? -->
+    <div id="modal-palestine_period-surviving_buildings-einstein_tower" class="answer-modal" onclick="closeIfBackground(event, 'palestine_period-surviving_buildings-einstein_tower')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('palestine_period-surviving_buildings-einstein_tower')">×</button>
+            <h3>What is Einstein Tower?</h3>
+            <p>
+                Laboratory in Potsdam near Berlin (1919-1921) - his first serious work. Tower plasticity 'as if carved from monolith' connected to semantic association: Einstein - ein Stein (stone in German). First to use reinforced concrete's plastic properties so boldly since Gaudí. Goal: combine expressiveness and functionality. Required constant maintenance, extensively renovated. Ironically, used brick due to concrete shortage in post-war Germany.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → How does it relate to Gaudí's work? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+                <button class="nested-button" onclick="showAnswer('palestine_period-surviving_buildings-einstein_tower-construction_technique')">
+                    → What was Mendelsohn's construction technique?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('palestine_period-surviving_buildings')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-palestine_period-surviving_buildings-einstein_tower">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What was Mendelsohn's construction technique? -->
+    <div id="modal-palestine_period-surviving_buildings-einstein_tower-construction_technique" class="answer-modal" onclick="closeIfBackground(event, 'palestine_period-surviving_buildings-einstein_tower-construction_technique')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('palestine_period-surviving_buildings-einstein_tower-construction_technique')">×</button>
+            <h3>What was Mendelsohn's construction technique?</h3>
+            <p>
+                First to boldly use plastic properties of reinforced concrete since Gaudí, but with different goal: combine expressiveness and functionality, not just aesthetic perception. Einstein Tower intended to be carved from monolith. Due to concrete shortage in post-war Germany, actually used brick with concrete as facing. Buildings required constant maintenance.
+            </p>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('palestine_period-surviving_buildings-einstein_tower')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-palestine_period-surviving_buildings-einstein_tower-construction_technique">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Does the windmill still exist? -->
+    <div id="modal-palestine_period-surviving_buildings-windmill_today" class="answer-modal" onclick="closeIfBackground(event, 'palestine_period-surviving_buildings-windmill_today')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('palestine_period-surviving_buildings-windmill_today')">×</button>
+            <h3>Does the windmill still exist?</h3>
+            <p>
+                Yes, the restored windmill at 8 Ramban Street in Rehavia neighborhood, Jerusalem still stands. Mendelsohn restored the abandoned mid-19th century Greek Orthodox Church mill, added one-story wing. Housed his office, residential apartments, and personal studio on top floor where he hosted social gatherings with British officials and Zionist leaders.
+            </p>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('palestine_period-surviving_buildings')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-palestine_period-surviving_buildings-windmill_today">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What was his architectural philosophy? -->
+    <div id="modal-philosophy" class="answer-modal" onclick="closeIfBackground(event, 'philosophy')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('philosophy')">×</button>
+            <h3>What was his architectural philosophy?</h3>
+            <p>
+                Proposed 'functional dynamics' - reconciling strict functionality of new wave with organic architecture of F.L. Wright. Didn't follow recognized trends - developed unique, inimitable style. Synthesis rather than new movement. Used plastic properties of reinforced concrete to combine expressiveness and functionality. In Palestine, focused on context: climate, topography, Mediterranean traditions, Eastern family customs.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → How did he differ from Bauhaus architects? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+                <button class="nested-button" onclick="showAnswer('philosophy-wright_influence')">
+                    → What was his relationship with F.L. Wright?
+                </button>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → What did he think of Tel Aviv architecture? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="closeModal('philosophy')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-philosophy">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What was his relationship with F.L. Wright? -->
+    <div id="modal-philosophy-wright_influence" class="answer-modal" onclick="closeIfBackground(event, 'philosophy-wright_influence')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('philosophy-wright_influence')">×</button>
+            <h3>What was his relationship with F.L. Wright?</h3>
+            <p>
+                Visited USA in 1924, met F.L. Wright. America evoked genuine enthusiasm in Mendelsohn. Published book analyzing 82 photographs from trip: 'America: Picture Book for an Architect' (1926). American architecture influence undoubtedly felt in subsequent buildings. His functional dynamics slogan attempted to reconcile strict functionality with Wright's organic architecture approach.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → What did he see in America? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('philosophy')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-philosophy-wright_influence">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Where did he end up? -->
+    <div id="modal-usa_period" class="answer-modal" onclick="closeIfBackground(event, 'usa_period')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('usa_period')">×</button>
+            <h3>Where did he end up?</h3>
+            <p>
+                Disappointed at not receiving chief architect position with British administration in Palestine, left for USA in 1941. Unlike Gropius and Mies van der Rohe whose talent sparkled with new facets in America, Mendelsohn concentrated on modest structures - mainly for Jewish organizations - and lectures. Most famous American work: Maimonides Jewish Hospital in San Francisco (1946-1950). Also designed synagogues in St. Louis, Cleveland, Grand Rapids, St. Paul.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('usa_period-palestine_departure')">
+                    → Why did he leave Palestine?
+                </button>
+                <button class="nested-button" onclick="showAnswer('usa_period-american_works')">
+                    → What did he build in America?
+                </button>
+                <button class="nested-button" onclick="showAnswer('usa_period-death')">
+                    → When did he die?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="closeModal('usa_period')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-usa_period">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Why did he leave Palestine? -->
+    <div id="modal-usa_period-palestine_departure" class="answer-modal" onclick="closeIfBackground(event, 'usa_period-palestine_departure')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('usa_period-palestine_departure')">×</button>
+            <h3>Why did he leave Palestine?</h3>
+            <p>
+                Architects' work in Palestine wasn't easy - low fees and client arbitrariness prompted many to go overseas. Disappointed at not receiving position of chief architect of British administration, Mendelsohn also left in 1941. Late 1930s construction volumes in Palestine dropped sharply. Perhaps hasty step - eight years later in young state, all roads would have been open to him.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → What happened to Israeli architecture after he left? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('usa_period')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-usa_period-palestine_departure">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What did he build in America? -->
+    <div id="modal-usa_period-american_works" class="answer-modal" onclick="closeIfBackground(event, 'usa_period-american_works')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('usa_period-american_works')">×</button>
+            <h3>What did he build in America?</h3>
+            <p>
+                Most famous: Maimonides Jewish Hospital in San Francisco (1946-1950). Building surrounded by continuous horizontal rows of far-projecting balconies providing fresh air access. Balconies later enclosed, distorting author's design. Also synagogues with community centers: St. Louis, Missouri (1945-1950), Cleveland, Ohio (1946-1950), Grand Rapids, Michigan (1948), St. Paul, Minnesota (1950-1954).
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → Did he stay true to his style in America? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('usa_period')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-usa_period-american_works">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- When did he die? -->
+    <div id="modal-usa_period-death" class="answer-modal" onclick="closeIfBackground(event, 'usa_period-death')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('usa_period-death')">×</button>
+            <h3>When did he die?</h3>
+            <p>
+                Died September 15, 1953 in San Francisco, age 66. As act of reconciliation, family archive donated by wife to Germany. Fate of most buildings unenviable: Jewish children's center in Essen destroyed during Kristallnacht (November 4, 1938). Many buildings destroyed during war, some dismantled after, some rebuilt beyond recognition. Columbus House on Potsdamer Platz burned June 17, 1953 during anti-communist uprising - shortly before his death.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('usa_period-death-buildings_fate')">
+                    → What happened to his buildings?
+                </button>
+                <button class="nested-button" onclick="showAnswer('usa_period-death-legacy')">
+                    → What is his legacy?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('usa_period')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-usa_period-death">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What happened to his buildings? -->
+    <div id="modal-usa_period-death-buildings_fate" class="answer-modal" onclick="closeIfBackground(event, 'usa_period-death-buildings_fate')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('usa_period-death-buildings_fate')">×</button>
+            <h3>What happened to his buildings?</h3>
+            <p>
+                Fate mostly unenviable. Jewish children's center in Essen destroyed during Kristallnacht (November 4, 1938). Many destroyed in WWII, some dismantled after, some rebuilt beyond recognition. Columbus House on Potsdamer Platz in Berlin - one of best works - burned June 17, 1953 during East German anti-communist uprising, shortly before architect's death. Preservation of remaining buildings crucial.
+            </p>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('usa_period-death')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-usa_period-death-buildings_fate">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What is his legacy? -->
+    <div id="modal-usa_period-death-legacy" class="answer-modal" onclick="closeIfBackground(event, 'usa_period-death-legacy')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('usa_period-death-legacy')">×</button>
+            <h3>What is his legacy?</h3>
+            <p>
+                One of most significant architects of 20th century, though less famous than Gropius, Mies van der Rohe, Le Corbusier. Didn't create school or movement but developed unique, recognizable style. Signature rounded corners, dynamic horizontals, synthesis of expressiveness and functionality. Significantly influenced Israeli architecture. Work deserves preservation and recognition despite many buildings lost to war and neglect.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('usa_period-death-legacy-surviving_buildings')">
+                    → What buildings survive today?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('usa_period-death')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-usa_period-death-legacy">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What buildings survive today? -->
+    <div id="modal-usa_period-death-legacy-surviving_buildings" class="answer-modal" onclick="closeIfBackground(event, 'usa_period-death-legacy-surviving_buildings')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('usa_period-death-legacy-surviving_buildings')">×</button>
+            <h3>What buildings survive today?</h3>
+            <p>
+                In Germany: Einstein Tower in Potsdam (heavily renovated), some department stores rebuilt. In Palestine/Israel: Schocken Library and villa in Jerusalem, Weizmann House in Rehovot, Max Payne School in Tel Aviv, Hadassah Hospital on Mount Scopus, Anglo-Palestine Bank building. In England: De La Warr Pavilion in Bexhill. In USA: synagogues in St. Louis, Cleveland, Grand Rapids, St. Paul. Many lost to war, demolition, or reconstruction.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('usa_period-death-legacy-surviving_buildings-einstein_tower')">
+                    → What is Einstein Tower?
+                </button>
+                <button class="nested-button" onclick="showAnswer('usa_period-death-legacy-surviving_buildings-windmill_today')">
+                    → Does the windmill still exist?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('usa_period-death-legacy')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-usa_period-death-legacy-surviving_buildings">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What is Einstein Tower? -->
+    <div id="modal-usa_period-death-legacy-surviving_buildings-einstein_tower" class="answer-modal" onclick="closeIfBackground(event, 'usa_period-death-legacy-surviving_buildings-einstein_tower')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('usa_period-death-legacy-surviving_buildings-einstein_tower')">×</button>
+            <h3>What is Einstein Tower?</h3>
+            <p>
+                Laboratory in Potsdam near Berlin (1919-1921) - his first serious work. Tower plasticity 'as if carved from monolith' connected to semantic association: Einstein - ein Stein (stone in German). First to use reinforced concrete's plastic properties so boldly since Gaudí. Goal: combine expressiveness and functionality. Required constant maintenance, extensively renovated. Ironically, used brick due to concrete shortage in post-war Germany.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button coming-soon" onclick="alert('This topic will be added soon! 🚧'); return false;">
+                    → How does it relate to Gaudí's work? <span class="coming-soon-label">(coming soon)</span>
+                </button>
+                <button class="nested-button" onclick="showAnswer('usa_period-death-legacy-surviving_buildings-einstein_tower-construction_technique')">
+                    → What was Mendelsohn's construction technique?
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('usa_period-death-legacy-surviving_buildings')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-usa_period-death-legacy-surviving_buildings-einstein_tower">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- What was Mendelsohn's construction technique? -->
+    <div id="modal-usa_period-death-legacy-surviving_buildings-einstein_tower-construction_technique" class="answer-modal" onclick="closeIfBackground(event, 'usa_period-death-legacy-surviving_buildings-einstein_tower-construction_technique')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('usa_period-death-legacy-surviving_buildings-einstein_tower-construction_technique')">×</button>
+            <h3>What was Mendelsohn's construction technique?</h3>
+            <p>
+                First to boldly use plastic properties of reinforced concrete since Gaudí, but with different goal: combine expressiveness and functionality, not just aesthetic perception. Einstein Tower intended to be carved from monolith. Due to concrete shortage in post-war Germany, actually used brick with concrete as facing. Buildings required constant maintenance.
+            </p>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('usa_period-death-legacy-surviving_buildings-einstein_tower')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-usa_period-death-legacy-surviving_buildings-einstein_tower-construction_technique">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Does the windmill still exist? -->
+    <div id="modal-usa_period-death-legacy-surviving_buildings-windmill_today" class="answer-modal" onclick="closeIfBackground(event, 'usa_period-death-legacy-surviving_buildings-windmill_today')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <button class="close-button" onclick="closeModal('usa_period-death-legacy-surviving_buildings-windmill_today')">×</button>
+            <h3>Does the windmill still exist?</h3>
+            <p>
+                Yes, the restored windmill at 8 Ramban Street in Rehavia neighborhood, Jerusalem still stands. Mendelsohn restored the abandoned mid-19th century Greek Orthodox Church mill, added one-story wing. Housed his office, residential apartments, and personal studio on top floor where he hosted social gatherings with British officials and Zionist leaders.
+            </p>
+            <div class="modal-footer">
+                <button class="back-button" onclick="showAnswer('usa_period-death-legacy-surviving_buildings')">Back</button>
+                <div class="view-counter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="count-usa_period-death-legacy-surviving_buildings-windmill_today">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        let currentModal = null;
+        const viewCounts = {};
+
+        // Load view counts from localStorage
+        function loadViewCounts() {
+            const stored = localStorage.getItem('modalViewCounts');
+            if (stored) {
+                Object.assign(viewCounts, JSON.parse(stored));
+            }
+        }
+
+        // Save view counts to localStorage
+        function saveViewCounts() {
+            localStorage.setItem('modalViewCounts', JSON.stringify(viewCounts));
+        }
+
+        // Update view counter display
+        function updateViewCounter(id) {
+            const counterElement = document.getElementById('count-' + id);
+            if (counterElement) {
+                counterElement.textContent = viewCounts[id] || 0;
+            }
+        }
+
+        // Initialize all counters on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadViewCounts();
+
+            // Update all visible counters
+            document.querySelectorAll('[id^="count-"]').forEach(counter => {
+                const id = counter.id.replace('count-', '');
+                updateViewCounter(id);
+            });
+        });
+
+        function showAnswer(id) {
+            // Close previous modal if exists
+            if (currentModal) {
+                document.getElementById('modal-' + currentModal).style.display = 'none';
+            }
+
+            // Open new one
+            currentModal = id;
+            const modal = document.getElementById('modal-' + id);
+            if (modal) {
+                // Increment view count
+                viewCounts[id] = (viewCounts[id] || 0) + 1;
+                saveViewCounts();
+                updateViewCounter(id);
+
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+
+                // Scroll modal to top
+                setTimeout(() => {
+                    modal.scrollTop = 0;
+                }, 50);
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById('modal-' + id);
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                currentModal = null;
+            }
+        }
+
+        function closeIfBackground(event, id) {
+            if (event.target.classList.contains('answer-modal')) {
+                closeModal(id);
+            }
+        }
+
+        // Close on Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && currentModal) {
+                closeModal(currentModal);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weizmann House - Guess What?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .center-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .center-card h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .center-card p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .questions-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .question-button {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: left;
+            animation: slideIn 0.5s ease-in;
+        }
+
+        .question-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .question-button.coming-soon {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffc107;
+            cursor: default;
+        }
+
+        .question-button.coming-soon:hover {
+            background: #ffe69c;
+            color: #856404;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(255,193,7,0.3);
+        }
+
+        .question-button h3 {
+            font-size: 1.2em;
+            margin-bottom: 0;
+        }
+
+        .answer-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-in;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .answer-content {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            margin: 40px auto;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .answer-content h3 {
+            color: #667eea;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+        }
+
+        .answer-content p {
+            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        .nested-questions {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .nested-questions h4 {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .nested-button {
+            display: block;
+            width: 100%;
+            background: #f8f9ff;
+            border: 2px solid #e0e5ff;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-size: 1em;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .nested-button:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .nested-button.coming-soon {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffc107;
+            cursor: default;
+        }
+
+        .nested-button.coming-soon:hover {
+            background: #ffe69c;
+            color: #856404;
+            border-color: #ffc107;
+            transform: translateX(3px);
+        }
+
+        .coming-soon-label {
+            font-size: 0.8em;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        .close-button:hover {
+            background: #e0e0e0;
+            transform: rotate(90deg);
+        }
+
+        .view-counter {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.05);
+            color: #666;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 500;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .view-counter svg {
+            width: 16px;
+            height: 16px;
+            opacity: 0.7;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .center-card, .answer-content {
+                padding: 20px;
+            }
+
+            .answer-modal {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤔 Guess What?</h1>
+        </div>
+
+        <div class="center-card">
+            <h2>Weizmann House</h2>
+            <p>
+                A white house on a hill in Rehovot, built in 1936. This is where Israel's first president Chaim Weizmann lived. 
+                Modest from the outside, but with a luxurious inner courtyard and pool. Locals called it "the palace", 
+                and after 1949 - "the White House".
+            </p>
+        </div>
+
+        <div class="questions-grid">
+            <button class="question-button" onclick="showAnswer('architect')" style="animation-delay: 0.1s">
+                <h3>Who built this house?</h3>
+            </button>
+
+            <button class="question-button" onclick="showAnswer('owner')" style="animation-delay: 0.2s">
+                <h3>Chaim Weizmann</h3>
+            </button>
+
+            <button class="question-button" onclick="showAnswer('style')" style="animation-delay: 0.30000000000000004s">
+                <h3>Why does the house look like a ship?</h3>
+            </button>
+
+            <button class="question-button" onclick="showAnswer('history')" style="animation-delay: 0.4s">
+                <h3>House History</h3>
+            </button>
+
+            <button class="question-button" onclick="showAnswer('buildings')" style="animation-delay: 0.5s">
+                <h3>Other Buildings by Mendelsohn</h3>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Modal windows -->
+
+    <!-- Who built this house? -->
+    <div id="modal-architect" class="answer-modal" onclick="closeIfBackground(event, 'architect')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-architect">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('architect')">×</button>
+            <h3>Who built this house?</h3>
+            <p>
+                ArchitectErich Mendelsohn- one of the most significant architects of the 20th century. 
+                In 1934 he fled from Nazi Germany and opened an office in Palestine. For Weizmann this was his first 
+                project in his new homeland - a kind of manifesto before a new stage in his career.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('mendelsohn-germany')">
+                    → Escape from Germany
+                </button>
+                <button class="nested-button" onclick="showAnswer('mendelsohn-palestine')">
+                    → 11 buildings in Palestine
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Escape from Germany -->
+    <div id="modal-architect-mendelsohn-germany" class="answer-modal" onclick="closeIfBackground(event, 'architect-mendelsohn-germany')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-architect-mendelsohn-germany">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('architect-mendelsohn-germany')">×</button>
+            <h3>Escape from Germany</h3>
+            <p>
+                After the Nazis came to power in 1933, the Jewish Mendelsohn was forced to leave the country. 
+                He shortened his name from Erich to Eric, breaking ties with Germany. First he moved to England (1933-1935), 
+                where he worked with architect Serge Chermayeff. In 1935 he accepted an invitation from client Salman Schocken 
+                to move to Palestine.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('architect-mendelsohn-germany-schocken')">
+                    → Salman Schocken
+                </button>
+                <button class="nested-button" onclick="showAnswer('architect-mendelsohn-germany-mendelsohn-usa')">
+                    → Move to USA
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Salman Schocken -->
+    <div id="modal-architect-mendelsohn-germany-schocken" class="answer-modal" onclick="closeIfBackground(event, 'architect-mendelsohn-germany-schocken')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-architect-mendelsohn-germany-schocken">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('architect-mendelsohn-germany-schocken')">×</button>
+            <h3>Salman Schocken</h3>
+            <p>
+                Major German entrepreneur, book publisher and chain store owner. Long-time client of Mendelsohn - 
+                it was for him that the architect built the famous department stores in Germany (Stuttgart, Chemnitz, Nuremberg). 
+                After the Nazis came to power, Schocken was forced to move to Palestine. In 1935 he invited Mendelsohn 
+                to follow him - thus began the Palestinian chapter in the architect's biography.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Move to USA -->
+    <div id="modal-architect-mendelsohn-germany-mendelsohn-usa" class="answer-modal" onclick="closeIfBackground(event, 'architect-mendelsohn-germany-mendelsohn-usa')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-architect-mendelsohn-germany-mendelsohn-usa">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('architect-mendelsohn-germany-mendelsohn-usa')">×</button>
+            <h3>Move to USA</h3>
+            <p>
+                In the late 30s construction volumes in Palestine dropped sharply. Weizmann tried to provide Mendelsohn with commissions, 
+                but unsuccessfully. In 1941 the architect, in despair, left for the USA. Perhaps this was a hasty step - 8 years later 
+                in the young state all roads would have been open to him. His authority could have allowed him to develop a master plan 
+                for the country's construction. But the place was taken by Arieh Sharon, who built up Israel with faceless boxes. 
+                Mendelsohn died in 1953 in San Francisco.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- 11 buildings in Palestine -->
+    <div id="modal-architect-mendelsohn-palestine" class="answer-modal" onclick="closeIfBackground(event, 'architect-mendelsohn-palestine')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-architect-mendelsohn-palestine">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('architect-mendelsohn-palestine')">×</button>
+            <h3>11 buildings in Palestine</h3>
+            <p>
+                Over 6 years (1935-1941) Mendelsohn completed 11 projects: Schocken villa (now music academy), 
+                Schocken Library in Jerusalem, Max Pine school in Tel Aviv, Hadassah hospital on Mount Scopus, 
+                Anglo-Palestine Bank building (now Bank Leumi), university club and others. Weizmann House was the first.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('architect-mendelsohn-palestine-schocken-library')">
+                    → Schocken Library
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Schocken Library -->
+    <div id="modal-architect-mendelsohn-palestine-schocken-library" class="answer-modal" onclick="closeIfBackground(event, 'architect-mendelsohn-palestine-schocken-library')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-architect-mendelsohn-palestine-schocken-library">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('architect-mendelsohn-palestine-schocken-library')">×</button>
+            <h3>Schocken Library</h3>
+            <p>
+                Built in Jerusalem in 1935-1936 - one of Mendelsohn's 11 projects in Palestine. 
+                The client was the same Salman Schocken, owner of a chain of stores and book publisher who moved 
+                from Germany to Palestine. It was his invitation that brought Mendelsohn to the Middle East in 1935.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Chaim Weizmann -->
+    <div id="modal-owner" class="answer-modal" onclick="closeIfBackground(event, 'owner')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-owner">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('owner')">×</button>
+            <h3>Chaim Weizmann</h3>
+            <p>
+                Scientist-biochemist and politician. Born in 1874 in Belarus (Motol), studied in Germany and Switzerland, 
+                received his doctorate in philosophy at age 25. Helped Britain in World War I with his inventions. 
+                Led the Zionist Organization for 26 years (1920-1946). In 1949 became Israel's first president.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('weizmann-science')">
+                    → Weizmann's Scientific Discoveries
+                </button>
+                <button class="nested-button" onclick="showAnswer('weizmann-wife')">
+                    → Vera Weizmann
+                </button>
+                <button class="nested-button" onclick="showAnswer('weizmann-institute')">
+                    → Weizmann Institute
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Weizmann's Scientific Discoveries -->
+    <div id="modal-owner-weizmann-science" class="answer-modal" onclick="closeIfBackground(event, 'owner-weizmann-science')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-owner-weizmann-science">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('owner-weizmann-science')">×</button>
+            <h3>Weizmann's Scientific Discoveries</h3>
+            <p>
+                Weizmann developed a new method for obtaining butyl alcohol. During World War I he found 
+                a plant substitute for calcium acetate for acetone production (German fleet blocked supplies). 
+                This invention helped Britain and gave Weizmann connections in ruling circles. His inventions were used 
+                in the automotive industry. Patents provided for the family for life.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('owner-weizmann-science-weizmann-institute')">
+                    → Weizmann Institute
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Weizmann Institute -->
+    <div id="modal-owner-weizmann-science-weizmann-institute" class="answer-modal" onclick="closeIfBackground(event, 'owner-weizmann-science-weizmann-institute')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-owner-weizmann-science-weizmann-institute">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('owner-weizmann-science-weizmann-institute')">×</button>
+            <h3>Weizmann Institute</h3>
+            <p>
+                Weizmann twice tried to continue his scientific career in Palestine (Technion in Haifa, Hebrew University), 
+                but it didn't work out. He actively advocated for opening an institute for developing chemical fertilizers for 
+                arid soils. British entrepreneur Israel Sieff financed the project. In April 1934 the institute 
+                opened in Rehovot, receiving a name in memory of Sieff's son - Daniel. In 1944 the institute was named after Weizmann.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Vera Weizmann -->
+    <div id="modal-owner-weizmann-wife" class="answer-modal" onclick="closeIfBackground(event, 'owner-weizmann-wife')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-owner-weizmann-wife">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('owner-weizmann-wife')">×</button>
+            <h3>Vera Weizmann</h3>
+            <p>
+                Vera Katzman was born in 1881 in Rostov-on-Don in a wealthy family. Studied in Switzerland, 
+                where she met Chaim. Became a pediatrician. Married in 1906. Was one of the founders 
+                of WIZO (Women's International Zionist Organization). A tough and uncompromising person - declared 
+                "war of attrition" on Mendelsohn, demanding to increase the house area and reduce costs. Survived her husband by 14 years.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('owner-weizmann-wife-vera-mendelsohn')">
+                    → How Vera Outsmarted Mendelsohn
+                </button>
+                <button class="nested-button" onclick="showAnswer('owner-weizmann-wife-weizmann-sons')">
+                    → The Weizmann Sons
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- How Vera Outsmarted Mendelsohn -->
+    <div id="modal-owner-weizmann-wife-vera-mendelsohn" class="answer-modal" onclick="closeIfBackground(event, 'owner-weizmann-wife-vera-mendelsohn')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-owner-weizmann-wife-vera-mendelsohn">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('owner-weizmann-wife-vera-mendelsohn')">×</button>
+            <h3>How Vera Outsmarted Mendelsohn</h3>
+            <p>
+                After the house construction was completed, Vera ordered furniture from another architect. Mendelsohn insisted 
+                that good taste requires stylistic completeness, and therefore the exterior of the building and its interiors should 
+                form a unified whole. But Vera was adamant and preferred furniture in the aristocratic style of the early 20th century 
+                with its characteristic conservatism and pretension to luxury; antique furniture was also ordered from London. 
+                Only individual interior elements were made according to Mendelsohn's drawings - doors, built-in cabinets and shelves, fireplaces.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- The Weizmann Sons -->
+    <div id="modal-owner-weizmann-wife-weizmann-sons" class="answer-modal" onclick="closeIfBackground(event, 'owner-weizmann-wife-weizmann-sons')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-owner-weizmann-wife-weizmann-sons">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('owner-weizmann-wife-weizmann-sons')">×</button>
+            <h3>The Weizmann Sons</h3>
+            <p>
+                In 1907 their son Benjamin was born, in 1916, after the family moved to London, their second son - Michael.
+                The younger son Michael was a pilot in the Royal Air Force and went missing in 1942 during combat 
+                operations off the southwest coast of France. The memorial stone on the Weizmann's grave is 
+                a miniature copy of the standard obelisk installed at British military cemeteries. At Vera's request, 
+                this was done in memory of Michael.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Weizmann Institute -->
+    <div id="modal-owner-weizmann-institute" class="answer-modal" onclick="closeIfBackground(event, 'owner-weizmann-institute')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-owner-weizmann-institute">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('owner-weizmann-institute')">×</button>
+            <h3>Weizmann Institute</h3>
+            <p>
+                Weizmann twice tried to continue his scientific career in Palestine (Technion in Haifa, Hebrew University), 
+                but it didn't work out. He actively advocated for opening an institute for developing chemical fertilizers for 
+                arid soils. British entrepreneur Israel Sieff financed the project. In April 1934 the institute 
+                opened in Rehovot, receiving a name in memory of Sieff's son - Daniel. In 1944 the institute was named after Weizmann.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Why does the house look like a ship? -->
+    <div id="modal-style" class="answer-modal" onclick="closeIfBackground(event, 'style')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-style">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('style')">×</button>
+            <h3>Why does the house look like a ship?</h3>
+            <p>
+                Mendelsohn wanted to combine modern architecture with Mediterranean traditions. Round porthole windows, 
+                stair tower as a captain's bridge. Inner courtyard with pool (like an ancient patio) protects from heat. 
+                Blank external walls - modesty at Weizmann's request and protection from overheating.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('tower')">
+                    → The Stair Tower
+                </button>
+                <button class="nested-button" onclick="showAnswer('courtyard')">
+                    → Inner Courtyard with Pool
+                </button>
+                <button class="nested-button" onclick="showAnswer('materials')">
+                    → What is the house made of?
+                </button>
+                <button class="nested-button" onclick="showAnswer('mendelsohn-philosophy')">
+                    → Mendelsohn's Philosophy
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- The Stair Tower -->
+    <div id="modal-style-tower" class="answer-modal" onclick="closeIfBackground(event, 'style-tower')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-style-tower">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('style-tower')">×</button>
+            <h3>The Stair Tower</h3>
+            <p>
+                An impressive three-story spiral tower - the only way to move between floors. 
+                On the first floor - rooms for guests, on the second - family bedrooms, on the third floor of the tower - 
+                a small guest room. From outside the tower - a vertical dominant, emphasizing the owner's status. 
+                Sometimes the Weizmann House is compared to a ship (facilitated by round windows resembling portholes), 
+                in which case the tower plays the role of captain's bridge. This is the only case when Mendelsohn 
+                used a tower in a private house!
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Inner Courtyard with Pool -->
+    <div id="modal-style-courtyard" class="answer-modal" onclick="closeIfBackground(event, 'style-courtyard')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-style-courtyard">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('style-courtyard')">×</button>
+            <h3>Inner Courtyard with Pool</h3>
+            <p>
+                Three buildings form an enclosed courtyard with a pool - like an ancient patio. The library, Weizmann's personal study 
+                and another room have large sliding windows overlooking the water. On the sides of the pool - 
+                colonnades providing shade. Mendelsohn believed that such patios are ideally suited to Palestine's subtropical climate.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- What is the house made of? -->
+    <div id="modal-style-materials" class="answer-modal" onclick="closeIfBackground(event, 'style-materials')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-style-materials">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('style-materials')">×</button>
+            <h3>What is the house made of?</h3>
+            <p>
+                Mendelsohn insisted on quality building materials, despite Vera's protests about price. 
+                The floor in the rooms is laid with Hebron marble. Vera outsmarted the architect after construction - 
+                ordered furniture from another architect in the aristocratic style of the early 20th century. Antique furniture was brought from London. 
+                Only doors, built-in cabinets and fireplaces were made according to Mendelsohn's drawings.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('style-materials-vera-mendelsohn')">
+                    → How Vera Outsmarted Mendelsohn
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- How Vera Outsmarted Mendelsohn -->
+    <div id="modal-style-materials-vera-mendelsohn" class="answer-modal" onclick="closeIfBackground(event, 'style-materials-vera-mendelsohn')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-style-materials-vera-mendelsohn">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('style-materials-vera-mendelsohn')">×</button>
+            <h3>How Vera Outsmarted Mendelsohn</h3>
+            <p>
+                After the house construction was completed, Vera ordered furniture from another architect. Mendelsohn insisted 
+                that good taste requires stylistic completeness, and therefore the exterior of the building and its interiors should 
+                form a unified whole. But Vera was adamant and preferred furniture in the aristocratic style of the early 20th century 
+                with its characteristic conservatism and pretension to luxury; antique furniture was also ordered from London. 
+                Only individual interior elements were made according to Mendelsohn's drawings - doors, built-in cabinets and shelves, fireplaces.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Mendelsohn's Philosophy -->
+    <div id="modal-style-mendelsohn-philosophy" class="answer-modal" onclick="closeIfBackground(event, 'style-mendelsohn-philosophy')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-style-mendelsohn-philosophy">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('style-mendelsohn-philosophy')">×</button>
+            <h3>Mendelsohn's Philosophy</h3>
+            <p>
+                Mendelsohn criticized architects of the International Style in Tel Aviv for neglecting local traditions. 
+                According to him, they had no right to impose their vision on the land of Israel. But he also distanced himself from eclecticism 
+                (synthesis of East and West). His concept: to combine modern architecture with traditional Mediterranean 
+                construction - internal spatial organization, climatic features, Eastern family traditions.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- House History -->
+    <div id="modal-history" class="answer-modal" onclick="closeIfBackground(event, 'history')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-history">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('history')">×</button>
+            <h3>House History</h3>
+            <p>
+                Construction completed at the end of 1936. The family lived only 10 days and returned to England. 
+                In 1944 they returned for Weizmann's 70th birthday celebration. Finally moved in 1949, when Weizmann 
+                became president. Foreign delegations were received here. After Weizmann's death in 1952 
+                the residence moved to Jerusalem. Since 1978 - a museum.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('presidency')">
+                    → Presidential Residence
+                </button>
+                <button class="nested-button" onclick="showAnswer('museum')">
+                    → Museum Today
+                </button>
+                <button class="nested-button" onclick="showAnswer('grave')">
+                    → The Weizmann Grave
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Presidential Residence -->
+    <div id="modal-history-presidency" class="answer-modal" onclick="closeIfBackground(event, 'history-presidency')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-history-presidency">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('history-presidency')">×</button>
+            <h3>Presidential Residence</h3>
+            <p>
+                On February 16, 1949 Chaim Weizmann was confirmed as Israel's first president. The house in Rehovot 
+                became the official residence - representatives of foreign states were received here. 
+                Locals called it "the White House". After Weizmann's death the new president Yitzhak Ben-Zvi 
+                refused to move from his modest apartment in Jerusalem. The residence was transferred to the capital.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Museum Today -->
+    <div id="modal-history-museum" class="answer-modal" onclick="closeIfBackground(event, 'history-museum')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-history-museum">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('history-museum')">×</button>
+            <h3>Museum Today</h3>
+            <p>
+                Since 1978 the house has been open as a museum. In the late 90s restoration was carried out under architect 
+                Hillel Schocken. The museum is located on the Weizmann Institute campus. Open every day 
+                except Friday and Saturday, from 9:00 to 16:00. Tours available in different languages. 
+                At the entrance stands the presidential "Lincoln Cosmopolitan" from 1950 - a gift from Henry Ford II.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- The Weizmann Grave -->
+    <div id="modal-history-grave" class="answer-modal" onclick="closeIfBackground(event, 'history-grave')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-history-grave">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('history-grave')">×</button>
+            <h3>The Weizmann Grave</h3>
+            <p>
+                Chaim Weizmann died on November 9, 1952. The grave is located in the garden near the house. 
+                Vera survived her husband by 14 years and is buried next to him. The memorial stone is a reduced copy 
+                of a British military obelisk. At Vera's request, this was done in memory of their younger son 
+                Michael - a Royal Air Force pilot who went missing in 1942 over France.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Other Buildings by Mendelsohn -->
+    <div id="modal-buildings" class="answer-modal" onclick="closeIfBackground(event, 'buildings')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-buildings">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('buildings')">×</button>
+            <h3>Other Buildings by Mendelsohn</h3>
+            <p>
+                Over 6 years in Palestine (1935-1941) Mendelsohn built 11 buildings: villas, libraries, hospitals, banks. 
+                Before that - the famous Einstein Tower in Germany (1919-1921) and department stores across Europe (Stuttgart, 
+                Chemnitz, Breslau, Oslo). After Palestine - synagogues in the USA (St. Louis, Cleveland, Grand Rapids). 
+                Weizmann House was his first building in the new country.
+            </p>
+
+            <div class="nested-questions">
+                <h4>Learn more:</h4>
+                <button class="nested-button" onclick="showAnswer('schocken-library')">
+                    → Schocken Library
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Schocken Library -->
+    <div id="modal-buildings-schocken-library" class="answer-modal" onclick="closeIfBackground(event, 'buildings-schocken-library')" data-views="0">
+        <div class="answer-content" onclick="event.stopPropagation()">
+            <div class="view-counter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="count-buildings-schocken-library">0</span>
+            </div>
+            <button class="close-button" onclick="closeModal('buildings-schocken-library')">×</button>
+            <h3>Schocken Library</h3>
+            <p>
+                Built in Jerusalem in 1935-1936 - one of Mendelsohn's 11 projects in Palestine. 
+                The client was the same Salman Schocken, owner of a chain of stores and book publisher who moved 
+                from Germany to Palestine. It was his invitation that brought Mendelsohn to the Middle East in 1935.
+            </p>
+        </div>
+    </div>
+
+
+    <script>
+        let currentModal = null;
+        const viewCounts = {};
+
+        // Load view counts from localStorage
+        function loadViewCounts() {
+            const stored = localStorage.getItem('modalViewCounts');
+            if (stored) {
+                Object.assign(viewCounts, JSON.parse(stored));
+            }
+        }
+
+        // Save view counts to localStorage
+        function saveViewCounts() {
+            localStorage.setItem('modalViewCounts', JSON.stringify(viewCounts));
+        }
+
+        // Update view counter display
+        function updateViewCounter(id) {
+            const counterElement = document.getElementById('count-' + id);
+            if (counterElement) {
+                counterElement.textContent = viewCounts[id] || 0;
+            }
+        }
+
+        // Initialize all counters on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadViewCounts();
+
+            // Update all visible counters
+            document.querySelectorAll('[id^="count-"]').forEach(counter => {
+                const id = counter.id.replace('count-', '');
+                updateViewCounter(id);
+            });
+        });
+
+        function showAnswer(id) {
+            // Close previous modal if exists
+            if (currentModal) {
+                document.getElementById('modal-' + currentModal).style.display = 'none';
+            }
+
+            // Open new one
+            currentModal = id;
+            const modal = document.getElementById('modal-' + id);
+            if (modal) {
+                // Increment view count
+                viewCounts[id] = (viewCounts[id] || 0) + 1;
+                saveViewCounts();
+                updateViewCounter(id);
+
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+
+                // Scroll modal to top
+                setTimeout(() => {
+                    modal.scrollTop = 0;
+                }, 50);
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById('modal-' + id);
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                currentModal = null;
+            }
+        }
+
+        function closeIfBackground(event, id) {
+            if (event.target.classList.contains('answer-modal')) {
+                closeModal(id);
+            }
+        }
+
+        // Close on Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && currentModal) {
+                closeModal(currentModal);
+            }
+        });
+    </script>
+</body>
+</html>
